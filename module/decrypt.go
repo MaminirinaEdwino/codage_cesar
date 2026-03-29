@@ -17,11 +17,11 @@ func DecryptWithUnkownkey(dataSource string) {
 	data := strings.Split(dataSource, "")
 
 	choice := "o"
-	keyCount := 1
+	keyCount := 0
 	for choice == "o" {
 		fmt.Printf("clé : %d\n", keyCount)
 		for _, encrypt := range data {
-			fmt.Println(dico[DecryptPosition(slices.Index(dico, encrypt) +1, keyCount)])
+			fmt.Println(dico[DecryptPosition(slices.Index(dico, encrypt), keyCount)])
 		}
 		fmt.Print("Continue : ")
 		fmt.Scan(&choice)
