@@ -21,9 +21,15 @@ func DecryptWithUnkownkey(dataSource string) {
 	for choice == "o" {
 		fmt.Printf("clé : %d\n", keyCount)
 		for _, encrypt := range data {
-			fmt.Println(dico[DecryptPosition(slices.Index(dico, encrypt), keyCount)])
+			if slices.Index(dico, encrypt) > -1 {
+				if DecryptPosition(slices.Index(dico, encrypt), keyCount) >= 0 {
+					fmt.Print(dico[DecryptPosition(slices.Index(dico, encrypt), keyCount)])
+				}
+			}else{
+				fmt.Print(encrypt)
+			}
 		}
-		fmt.Print("Continue : ")
+		fmt.Print("\nContinue : ")
 		fmt.Scan(&choice)
 		if choice == "o" {
 			keyCount++
